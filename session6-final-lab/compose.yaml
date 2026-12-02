@@ -1,0 +1,34 @@
+name: session6-final-lab
+
+services:
+  model-api:
+    image: 295257193777.dkr.ecr.eu-west-3.amazonaws.com/perfect_ml_model:${IMAGE_TAG:-latest}
+    # The CI workflow builds this image on an amd64 runner.
+    platform: linux/amd64
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ../sqlabs/lab4/docker/chat-client
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      model-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 5s

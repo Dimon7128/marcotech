@@ -32,6 +32,43 @@ python -m uvicorn main:app --reload
 
 Open <http://127.0.0.1:8000/docs>. TestClient runs the tests directly, so a running Uvicorn server is optional for testing.
 
+## Run the ECR image with the chat UI
+
+Install the AWS CLI and Docker with Compose v2, start Docker, and configure your
+local AWS credentials (for example, `aws configure` or `aws sso login` for your
+profile). Your AWS identity needs ECR pull access to `perfect_ml_model` in
+`eu-west-3`, including `ecr:GetAuthorizationToken`, `ecr:BatchGetImage`, and
+`ecr:GetDownloadUrlForLayer`. The requested image tag must already be published.
+
+From the repository root:
+
+```bash
+./session6-final-lab/run-local.sh
+```
+
+The script logs Docker in to ECR, pulls `perfect_ml_model:latest`, builds the
+existing chat UI from `sqlabs/lab4/docker/chat-client`, and starts both services
+with [Compose](compose.yaml). It waits for their health checks before printing
+the UI address: **http://localhost:8080**. The UI forwards requests to the API
+over the Compose network.
+
+To run a specific CI commit tag, use another port, or select an AWS profile:
+
+```bash
+./session6-final-lab/run-local.sh <commit-sha>
+FRONTEND_PORT=8081 ./session6-final-lab/run-local.sh
+AWS_PROFILE=my-profile ./session6-final-lab/run-local.sh
+```
+
+View logs or stop the stack from the repository root:
+
+```bash
+docker compose -f session6-final-lab/compose.yaml logs --tail=50
+docker compose -f session6-final-lab/compose.yaml down
+```
+
+Authentication follows the [AWS ECR login instructions](https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html).
+
 ## CI
 
 Commit both `session6-final-lab/` and
