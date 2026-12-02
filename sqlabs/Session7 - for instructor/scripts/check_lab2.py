@@ -40,6 +40,7 @@ def independent_batch(filename):
         'average_length':sum(row['message_length'] for row in values)/len(values),
         'url_like_count':sum(row['has_url_like'] for row in values),
         'url_like_percentage':100*sum(row['has_url_like'] for row in values)/len(values),
+        'long_message_percentage':100*sum(row['message_length']>=100 for row in values)/len(values),
         'features':values,
     }
 
@@ -60,7 +61,8 @@ def fallback_text(results):
            f'| Messages | {reference["rows"]} | {current["rows"]} |',
            f'| Average message length, characters | {reference["average_length"]:.1f} | {current["average_length"]:.1f} |',
            f'| URL-like messages, count | {reference["url_like_count"]} | {current["url_like_count"]} |',
-           f'| URL-like messages, % | {reference["url_like_percentage"]:.1f} | {current["url_like_percentage"]:.1f} |','',
+           f'| URL-like messages, % | {reference["url_like_percentage"]:.1f} | {current["url_like_percentage"]:.1f} |',
+           f'| Messages at least 100 characters, % | {reference["long_message_percentage"]:.1f} | {current["long_message_percentage"]:.1f} |','',
            'Lengths include spaces and punctuation. URL-like means a case-insensitive substring match for `http://`, `https://` or `www.`. It is an approximate input descriptor.','',
            '## Check individual records','',
            '| Batch | Record | Length, characters | URL-like |','| --- | --- | ---: | --- |']
@@ -81,11 +83,13 @@ def main():
     source=(LAB/'starter.py').read_text()
     assert source.count('average_length = None')==1
     before=run_script(LAB/'starter.py',LAB)
-    assert 'TODO' in before and '20.0' in before and '80.0' in before
+    assert 'TODO' in before and 'URL-like messages (%)' in before and '100 characters' in before
     results={name:independent_batch(filename) for name,filename in [('Reference','reference.csv'),('Current','current.csv')]}
     assert results['Current']['average_length']>results['Reference']['average_length']
     assert results['Reference']['url_like_count']==2 and results['Current']['url_like_count']==8
     completed=source.replace('average_length = None','average_length = features["message_length"].mean()')
+    completed=completed.replace('url_percentage = None','url_percentage = 100 * features["has_url_like"].mean()')
+    completed=completed.replace('long_message_percentage = None','long_message_percentage = 100 * (features["message_length"] >= 100).mean()')
     with tempfile.TemporaryDirectory(prefix='session7-lab2-student-') as directory:
         folder=Path(directory)
         (folder/'starter.py').write_text(completed)
@@ -99,11 +103,14 @@ def main():
             actual=namespace['summarize'](features)
             assert float(actual['Average length (characters)'])==results[name]['average_length']
             assert float(actual['URL-like messages (%)'])==results[name]['url_like_percentage']
+            assert float(actual['Messages with at least 100 characters (%)'])==results[name]['long_message_percentage']
             assert features[['record_id','message_length','has_url_like']].to_dict('records')==results[name]['features']
         cases={'plain message':False,'HTTPS://example.com/info':True,'WWW.example.com/info':True,
                'http://example.com':True,'example.com':False,'www.':True}
         for message,expected in cases.items():
             assert namespace['has_url_like'](message)==expected,(message,expected)
+        boundary=namespace['pd'].DataFrame({'message_length':[99,100,101], 'has_url_like':[False,False,True]})
+        assert abs(namespace['summarize'](boundary)['Messages with at least 100 characters (%)']-200/3)<1e-9
     assert (LAB/'starter.py').read_text()==source,'Student source was changed during QA'
     expected={name:{key:value for key,value in batch.items() if key!='features'} for name,batch in results.items()}
     fallback=fallback_text(results)
@@ -122,7 +129,7 @@ def main():
                           'WORKSHEET.md','EXPECTED_RESULTS.md','expected_results.json']},
         'checks':['original starter executes with intentional TODO','completed student copy executes',
                   'execution works outside script directory','pandas results equal independent CSV calculations',
-                  'all per-record features agree','URL rule and its documented limitations',
+                  'all three completed summaries agree','all per-record features agree','URL rule and its documented limitations',
                   'fallback and expected results match real data','original starter preserved'],
         'results':expected,
         'classroom_timing':'15-minute teaching plan; not measured with students',

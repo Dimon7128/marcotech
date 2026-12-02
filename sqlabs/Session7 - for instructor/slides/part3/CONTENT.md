@@ -6,8 +6,8 @@
 
 ## Slide 20 — A simple monitoring report
 
-**ID:** p3-objectives  
-**Layout:** objectives  
+**ID:** p3-objectives\
+**Layout:** objectives\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -33,8 +33,8 @@ State what remains unknown.
 
 ## Slide 21 — From Checks to Monitoring Reports
 
-**ID:** p3-01  
-**Layout:** diagram_takeaway  
+**ID:** p3-01\
+**Layout:** diagram_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -61,8 +61,8 @@ Automated comparisons make changes easier to inspect.
 
 ## Slide 22 — Meet Evidently
 
-**ID:** p3-02  
-**Layout:** plain_takeaway  
+**ID:** p3-02\
+**Layout:** plain_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -85,8 +85,8 @@ Start with the same two familiar features.
 
 ## Slide 23 — Two Batches, Two Features
 
-**ID:** p3-03  
-**Layout:** diagram_takeaway  
+**ID:** p3-03\
+**Layout:** diagram_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -113,8 +113,8 @@ Use the same rules for reference and current.
 
 ## Slide 24 — Read the Real Report
 
-**ID:** p3-04  
-**Layout:** report_overview  
+**ID:** p3-04\
+**Layout:** report_overview\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -139,8 +139,8 @@ A drift warning asks us to investigate.
 
 ## Slide 25 — Explain One Chart
 
-**ID:** p3-05  
-**Layout:** report_chart  
+**ID:** p3-05\
+**Layout:** report_chart\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content
@@ -166,8 +166,8 @@ More URL-like patterns; prediction quality remains unknown.
 
 ## Slide 26 — Changed Data, Unknown Accuracy
 
-**ID:** p3-06  
-**Layout:** diagram_takeaway  
+**ID:** p3-06\
+**Layout:** diagram_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -192,40 +192,38 @@ A data drift report is not an accuracy report.
 
 **מעבר:** עכשיו כל סטודנט יפיק או יפתח את הדוח ויכתוב פירוש קצר בעצמו.
 
-## Slide 27 — Lab 3: Generate and Interpret
+## Slide 27 — Lab 3: Calculate and Experiment
 
-**ID:** p3-07  
-**Layout:** lab  
+**ID:** p3-07\
+**Layout:** lab\
 **Minutes:** 25; **hands-on:** 25
 
 ### Student-facing content
 
 ```text
-Run the supplied report.
-Explain one chart and its limits.
-Name the next evidence to collect.
+Calculate URL share and generate the report.
+Change one feature in a separate experiment.
+Compare evidence and explain its limits.
 Lab 3 guide and notebook
 25 minutes
 ```
 
 ### Embedded Hebrew notes
 
-**משך:** 25 דקות לפי התכנון; לא להוסיף את זמן הפעילות שוב.
+**משך:** 25 דקות: 5 חישוב, 10 דוח, 7 ניסוי, 3 הסבר.
 
-**מטרה והכנה:** להפיק דוח או לבדוק את הדוח המוכן ולהסביר שינוי אחד. להשתמש ב־`labs/lab3/README.md` ובמחברת או ב־`run_report.py`; הסביבה מותקנת לפני השיעור. אין השלמת קוד או אימון.
+**קוד:** להשלים שתי שורות ב־exercise.py: שיעור URL ב־current וההפרש ב־pp. במחברת להריץ מחדש את תא reload לאחר שמירה.
 
-**חלוקת זמן:** 5 דקות טעינה וסקירת מאפיינים, 10 הפקה ופתיחת HTML, 7 פירוש התרשים ו־3 הצעת ראיה הבאה. לא להוסיף הקדמה נפרדת לזמן העבודה.
+**ניסוי:** להריץ עם ‎--experiment. עותק המאפיינים מקבל has_url=no בכל current; נשמר בתיקייה נפרדת, בלי לשנות CSV או דוח בסיס. URL ב־current הופך ל־0%, אורך ממוצע נשאר 109.0.
 
-**תוצאה צפויה:** 10 הודעות בכל קבוצה; אורך ממוצע 25.4 לעומת 109.0; דפוס קישור ב־2 מתוך 10 לעומת 8 מתוך 10. שני המאפיינים מסומנים. ההגשה היא דוח שנוצר או נבדק ו־`WORKSHEET.md` קצר.
+**גבול הראיה:** שינוי מאפיין בדוח אינו הערכת מסווג. איכות יכולה להישאר זהה למרות drift. אין שמות או הגשה; לבדוק חישוב ותרשים עם דף העבודה האישי.
 
-**תקלות וחלופה:** בחירת kernel שגוי או נתיב קובץ שגוי הן תקלות סבירות. אחרי כמה דקות לפתוח את ה־HTML, התמונה וסיכום המאפיינים שכבר נמצאים ב־output ולהמשיך באותן שאלות.
-
-**התערבות ומעבר:** לשאול מה רואים ומה עדיין לא יודעים, בלי לכתוב את התשובה עבורם. בסיום לבקש ראיה קונקרטית אחת להערכת איכות ולעבור לתגובה אחרי התראה.
+**חלופה:** דוח בסיס וסיכום מוכנים; לחשב ולחזות את הניסוי אם אי אפשר להריץ.
 
 ## Slide 28 — What Evidence Comes Next?
 
-**ID:** p3-08  
-**Layout:** plain  
+**ID:** p3-08\
+**Layout:** plain\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content

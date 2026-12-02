@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "date": "2026-12-02",
+  "deck": "output/Session7.pptx",
+  "slides": 52,
+  "existing_slides_preserved": 41,
+  "objectives": 5,
+  "questions": 6,
+  "parts": {
+    "1": [
+      2,
+      11
+    ],
+    "2": [
+      12,
+      23
+    ],
+    "3": [
+      24,
+      33
+    ],
+    "4": [
+      34,
+      43
+    ],
+    "5": [
+      44,
+      52
+    ]
+  },
+  "checks": [
+    "unique PPTX package entries and CRC",
+    "original slides and order retained",
+    "original cover, shape geometry and media preserved",
+    "three objectives before each part",
+    "questions follow intended anchors",
+    "Hebrew notes equal source and use RTL paragraphs",
+    "new text budgets, font sizes, bounds and overlap",
+    "continuous content numbering",
+    "practice-only lab instructions",
+    "all new and revised visible text present in rendered PDF",
+    "repeat updater preserves contents, notes, order and geometry"
+  ],
+  "deck_sha256": "bbe8ff6680067337a456a99b904c3b5d95792e10dea9b39ff94af8224c313978",
+  "pdf_sha256": "0842a5a8d72aa30b440f489819f079552d62bdba69cf08b797c98515ce0fbe0b",
+  "renderer": "LibreOffice 7.3.7.2",
+  "font_substitutions": "Aptos → DejaVu Sans; Arial → Liberation Sans",
+  "powerpoint_desktop": "Not executed",
+  "notes_verification": "Embedded notes checked directly in PPTX; no separate notes PDF export claimed.",
+  "manual_visual_review": {
+    "status": "PASS",
+    "scope": "All 11 new slides and all revised practice/recap slides reviewed in rendered contact sheets.",
+    "notes": "No visible clipping or collisions."
+  }
+}

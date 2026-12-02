@@ -6,8 +6,8 @@
 
 ## Slide 29 — What happens after an alert?
 
-**ID:** p4-objectives  
-**Layout:** objectives  
+**ID:** p4-objectives\
+**Layout:** objectives\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -33,8 +33,8 @@ Justify monitoring, investigation or retraining.
 
 ## Slide 30 — We Detected Drift. Now What?
 
-**ID:** p4-01  
-**Layout:** plain_takeaway  
+**ID:** p4-01\
+**Layout:** plain_takeaway\
 **Minutes:** 4; **hands-on:** 0
 
 ### Student-facing content
@@ -59,8 +59,8 @@ Treat the alert as a reason to inspect.
 
 ## Slide 31 — Inspect Before Acting
 
-**ID:** p4-02  
-**Layout:** diagram_takeaway  
+**ID:** p4-02\
+**Layout:** diagram_takeaway\
 **Minutes:** 3; **hands-on:** 0
 
 ### Student-facing content
@@ -91,8 +91,8 @@ Match each action to the evidence you actually have.
 
 ## Slide 32 — Input Change or Processing Bug?
 
-**ID:** p4-03  
-**Layout:** diagram_takeaway  
+**ID:** p4-03\
+**Layout:** diagram_takeaway\
 **Minutes:** 4; **hands-on:** 0
 
 ### Student-facing content
@@ -121,8 +121,8 @@ Verify the pipeline before proposing model changes.
 
 ## Slide 33 — Where Did We Measure?
 
-**ID:** p4-04  
-**Layout:** diagram_takeaway  
+**ID:** p4-04\
+**Layout:** diagram_takeaway\
 **Minutes:** 3; **hands-on:** 0
 
 ### Student-facing content
@@ -151,8 +151,8 @@ A monitor sees only the stage it measures.
 
 ## Slide 34 — Do We Have Quality Evidence?
 
-**ID:** p4-05  
-**Layout:** plain_takeaway  
+**ID:** p4-05\
+**Layout:** plain_takeaway\
 **Minutes:** 3; **hands-on:** 0
 
 ### Student-facing content
@@ -178,8 +178,8 @@ Check a representative sample before judging quality.
 
 ## Slide 35 — Three Possible Actions
 
-**ID:** p4-06  
-**Layout:** diagram_takeaway  
+**ID:** p4-06\
+**Layout:** diagram_takeaway\
 **Minutes:** 4; **hands-on:** 0
 
 ### Student-facing content
@@ -214,8 +214,8 @@ Retraining is a considered response, never an automatic one.
 
 ## Slide 36 — A Candidate Must Earn Its Release
 
-**ID:** p4-07  
-**Layout:** diagram_takeaway  
+**ID:** p4-07\
+**Layout:** diagram_takeaway\
 **Minutes:** 3; **hands-on:** 0
 
 ### Student-facing content
@@ -248,8 +248,8 @@ Compare on suitable validation data before approving release.
 
 ## Slide 37 — Choose the Next Action
 
-**ID:** p4-08  
-**Layout:** plain_takeaway  
+**ID:** p4-08\
+**Layout:** plain_takeaway\
 **Minutes:** 5; **hands-on:** 0
 
 ### Student-facing content

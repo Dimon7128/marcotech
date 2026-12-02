@@ -1,38 +1,23 @@
-# Lab 1 — Student worksheet
+# Lab 1 — Personal checks
 
-**Synthetic messages and simulated responses only.** The known labels were assigned for these teaching scenarios. These records are not measured production results or predictions computed from the saved model.
+Keep these notes for yourself. No name, upload or submission is required.
 
-Use this table if you cannot open `records.csv`. Both contain the same records.
+1. Before seeing labels, choose three measurements from `metadata.csv`. Which describe service health, inputs or predictions?
+2. Complete both rates in `starter.py` and run it. Record HTTP error %, predicted spam %, and mean latency in ms.
+3. Can 50% predicted spam tell you whether any prediction is correct? What is missing?
 
-| Record | HTTP status | Synthetic SMS | Predicted label | Known true label |
-| --- | ---: | --- | --- | --- |
-| sms-01 | 200 | URGENT! Claim your free prize now! | ham | spam |
-| sms-02 | 200 | Can we meet at five today? | ham | ham |
-| sms-03 | 200 | WIN a free gift! Claim your reward today! | spam | spam |
-| sms-04 | 200 | Your appointment is confirmed for Monday. | spam | ham |
-| sms-05 | 200 | Please bring the notebook to class. | ham | ham |
-| sms-06 | 200 | Exclusive offer! Reply now to claim a free prize. | spam | spam |
+## Label reveal — open after your first run
 
-## Your answers
+| Record | Predicted | True label from the separate synthetic label file |
+| --- | --- | --- |
+| sms-01 | ham | spam |
+| sms-02 | ham | ham |
+| sms-03 | spam | spam |
+| sms-04 | spam | ham |
+| sms-05 | ham | ham |
+| sms-06 | spam | spam |
 
-1. Which requests succeeded according to their HTTP status?
+4. Run `python starter.py --with-labels`, or use this table. For positive class spam, count TP, FP, FN, TN. Check precision and recall against their denominators.
+5. Could a fresh labelled sample be passed through the current model and evaluated? Which records would the result describe? Why is an unlabelled live stream alone insufficient?
 
-   Answer: ________________________________________________
-
-2. Find one incorrect prediction. What did the model say, and what is the known label?
-
-   Record: __________  Predicted: __________  Known: __________
-
-3. Why would ordinary HTTP status/error monitoring miss this problem?
-
-   Answer: ________________________________________________
-
-4. Suggest one additional signal. What evidence would you need to interpret it?
-
-   Signal: ________________________________________________
-
-   Evidence needed: _______________________________________
-
-5. Can predicted spam/ham counts alone tell you whether predictions are correct? Explain.
-
-   Answer: ________________________________________________
+Self-check: 6 successful requests; HTTP errors 0%; predicted spam 50%; mean latency 55 ms. After label reveal: TP=2, FP=1, FN=1, TN=2; precision and recall both 66.7%. Predictions did not change; only the second step adds truth for comparison.

@@ -39,9 +39,57 @@ Commit both `session6-final-lab/` and
 receives the project and its workflow together.
 
 [Session 6 Final Lab CI](../.github/workflows/session6-final-lab-ci.yml) runs on
-branch pushes that change `session6-final-lab/**`. It installs the dependencies,
-runs `python -m pytest -q`, then builds `sms-api:ci` using this folder as the Docker
-build context. A failing test prevents the build step from running.
+branch pushes that change `session6-final-lab/**` or the workflow itself. You can
+also run it manually from the Actions tab. It installs the dependencies, runs
+`python -m pytest -q`, then builds `sms-api:ci` using this folder as the Docker
+build context. A failing test prevents the build and publish steps from running.
+
+After the tests and build pass on `main`, the workflow authenticates to AWS using
+GitHub OIDC and pushes the same image to:
+
+```text
+295257193777.dkr.ecr.eu-west-3.amazonaws.com/perfect_ml_model:<commit-sha>
+295257193777.dkr.ecr.eu-west-3.amazonaws.com/perfect_ml_model:latest
+```
+
+Other branches run the tests and build. Publishing uses the existing repository
+secret `AWS_DEPLOY_ROLE_ARN`, which must identify an IAM role in account
+`295257193777` that trusts GitHub Actions for
+`repo:Dimon7128/marcotech:ref:refs/heads/main`. The ECR repository
+`perfect_ml_model` must exist in `eu-west-3` and allow the `latest` tag to be
+updated.
+
+The food-tier Terraform role currently limits ECR access to its two app
+repositories. If `AWS_DEPLOY_ROLE_ARN` points to that role, add the following
+permission policy to it before running this workflow on `main`:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage",
+        "ecr:BatchGetImage"
+      ],
+      "Resource": "arn:aws:ecr:eu-west-3:295257193777:repository/perfect_ml_model"
+    }
+  ]
+}
+```
+
+See AWS's [ECR push permissions](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html)
+and [GitHub OIDC setup](https://github.com/aws-actions/configure-aws-credentials#oidc-configuration-details).
 
 To build the same image locally, run from this folder:
 

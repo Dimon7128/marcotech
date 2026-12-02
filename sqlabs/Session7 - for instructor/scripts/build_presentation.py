@@ -344,8 +344,8 @@ def markdown_source(entry, source):
              f'**Timing:** {entry["minutes"]} minutes, including {entry["hands_on_minutes"]} hands-on.', '']
     for offset, slide in enumerate(source["slides"]):
         number = entry["first_slide"] + offset
-        lines.extend([f'## Slide {number} — {slide["title"]}', '', f'**ID:** {slide["id"]}  ',
-                      f'**Layout:** {slide["layout"]}  ',
+        lines.extend([f'## Slide {number} — {slide["title"]}', '', f'**ID:** {slide["id"]}\\',
+                      f'**Layout:** {slide["layout"]}\\',
                       f'**Minutes:** {slide["minutes"]}; **hands-on:** {slide["hands_on_minutes"]}', '',
                       '### Student-facing content', '', '```text',
                       '\n'.join(source_texts(slide)), '```', '', '### Embedded Hebrew notes', ''])
@@ -424,14 +424,16 @@ def build_final():
         next_number += len(source["slides"])
     combined["minutes"] = sum(s["minutes"] for s in combined["slides"])
     combined["hands_on_minutes"] = sum(s["hands_on_minutes"] for s in combined["slides"])
-    assert combined["minutes"] == 180 and combined["hands_on_minutes"] == 95
+    assert combined["minutes"] == manifest["final_minutes"]
+    assert combined["hands_on_minutes"] == manifest["final_hands_on_minutes"]
+    assert combined["minutes"] + manifest.get("buffer_minutes", 0) == manifest["scheduled_minutes"]
     output = ROOT/'output/Session7_Monitoring_Maintenance.pptx'
     output.parent.mkdir(parents=True, exist_ok=True)
     deck.save(output)
     qa = output.parent/'qa'
     qa.mkdir(exist_ok=True)
     (qa/'slide-manifest.json').write_text(json.dumps(combined,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'Built {output}: {len(deck.slides)} editable slides, 180 minutes, 95 hands-on.')
+    print(f'Built {output}: {len(deck.slides)} slides, {combined["minutes"]} teaching minutes, {manifest.get("buffer_minutes", 0)} buffer, {combined["hands_on_minutes"]} hands-on.')
     return output
 
 

@@ -9,3 +9,14 @@ output/qa/final/*.png
 output/qa/final/*.pdf
 output/qa/labs/*-executed.ipynb
 output/qa/labs/*.txt
+
+# Keep the editable lab sources and current teaching deck/preview.
+!labs/lab3/monitoring_report.ipynb
+!labs/lab4/monitoring_incident.ipynb
+!output/Session7_Monitoring_Maintenance.pptx
+!output/Session7_Monitoring_Maintenance.pdf
+
+!output/Session7.pptx
+!output/Session7.pdf
+output/qa/session7-teaching/*.pdf
+output/qa/session7-teaching/*.png

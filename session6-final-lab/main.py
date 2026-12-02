@@ -21,7 +21,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/predicts")
+@app.post("/predict")
 def predict(payload: SMSRequest):
     label = str(pipeline.predict([payload.message])[0])
     return {"label": label}

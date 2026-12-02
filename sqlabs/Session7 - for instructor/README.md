@@ -1,69 +1,56 @@
 # Session 7 — Monitoring & Maintenance
 
-**MLOps Essentials: AI Lifecycle Management** · English slides · Hebrew instructor notes
+Instructor materials for the SMS spam project: English exercises and slides, Hebrew teaching notes. Start with [INSTRUCTOR_NOTES_HE.md](INSTRUCTOR_NOTES_HE.md) for the opening correction, expected numerical results and teaching prompts.
 
-Open [the final editable PowerPoint](output/Session7_Monitoring_Maintenance.pptx) or [the slides-only PDF](output/Session7_Monitoring_Maintenance.pdf). All 45 slides have embedded Hebrew notes. Each part begins with its name, objective and three main goals.
+The four labs now require small technical tasks alongside interpretation. Students keep their work locally: **no names, uploads or submissions**.
 
-This is the instructor folder. Distribute the separate [student folder](<../Session7 - for students/>) to the class. Run presentation commands from this instructor folder. See [FILES_GUIDE.md](FILES_GUIDE.md) for file purposes and [SESSION7_OVERVIEW.md](SESSION7_OVERVIEW.md) for each part’s full objectives and goals.
+| Part | Slides | Teaching minutes | Hands-on |
+| --- | --- | ---: | ---: |
+| 1. What should we monitor? | 2–11 | 18 | 10 |
+| 2. Drift in SMS messages | 12–23 | 35 | 15 |
+| 3. A simple monitoring report | 24–33 | 35 | 25 |
+| 4. What happens after an alert? | 34–43 | 30 | 0 |
+| 5. Guided lab and recap | 44–52 | 55 | 45 |
 
-**Schedule:** 180 minutes, including 95 minutes of student hands-on work (52.8%). The five opening slides use existing teaching time; no lab time was reduced. Setup should happen before class; breaks are additional.
+**173 minutes of planned teaching + 7 flexible support minutes = 180 minutes.** Hands-on work remains 95 minutes. Setup belongs before class; breaks are additional.
 
-| Part | Objective | Slides | Minutes | Hands-on |
-| --- | --- | --- | ---: | ---: |
-| 1. What should we monitor? | Distinguish service health from prediction quality. | 1–8 | 25 | 10 |
-| 2. Drift in SMS messages | Explain changing SMS patterns and their limits. | 9–19 | 35 | 15 |
-| 3. A simple monitoring report | Generate and interpret a simple monitoring report. | 20–28 | 35 | 25 |
-| 4. What happens after an alert? | Choose a response to a monitoring alert. | 29–37 | 30 | 0 |
-| 5. Guided lab and recap | Investigate an SMS incident and justify an action. | 38–45 | 55 | 45 |
+| Lab | Technical practice | Hebrew guide |
+| --- | --- | --- |
+| [Lab 1](labs/lab1/README.md) | Calculate HTTP error and predicted spam rates from a log with no message bodies; reveal separate labels to evaluate the synthetic sample. | [Guide and correction](labs/lab1/INSTRUCTOR_GUIDE_HE.md) |
+| [Lab 2](labs/lab2/README.md) | Complete three feature summaries; probe case-insensitive URL detection; compare percentage points. | [Solutions](labs/lab2/INSTRUCTOR_GUIDE_HE.md) |
+| [Lab 3](labs/lab3/README.md) | Complete a share/delta calculation, generate a report, then alter one feature in a separate experiment. | [Solutions and experiment](labs/lab3/instructor/ANSWER_KEY_HE.md) |
+| [Lab 4](labs/lab4/README.md) | Compare full length distributions, calculate the URL-share change, and test inclusive alert thresholds of 60 and 70 pp. | [Solutions and decision guidance](labs/lab4/instructor/ANSWER_KEY_HE.md) |
 
-## Teaching and lab materials
+All data, predictions, labels and service facts are synthetic. No classifier training, deployment or final test-set use is involved. Labs 2–4 contain no predictions or true labels. Their input changes do not establish a change in model quality. A new reliably labelled sample with matching predictions can evaluate the active model separately; that result describes the evaluated sample.
 
-- [Part objectives and main goals](SESSION7_OVERVIEW.md): the intended outcomes and timing for all five parts.
-- [Session plan](planning/SESSION7_PLAN.md): actual slide order and activity timing.
-- [Slide sources](slides/): each part’s slides.json is the authoring source; CONTENT.md is the generated English slide text and Hebrew teaching notes.
-- [Lab 1 guidance and answers](labs/lab1/INSTRUCTOR_GUIDE_HE.md): six simulated HTTP/prediction records.
-- [Lab 2 guidance and answers](labs/lab2/INSTRUCTOR_GUIDE_HE.md): feature comparison and the completed mean calculation.
-- [Lab 3 answer key](labs/lab3/instructor/ANSWER_KEY_HE.md): generate a report and interpret one chart.
-- [Lab 4 answer key](labs/lab4/instructor/ANSWER_KEY_HE.md): independent incident reasoning and decision guidance.
-- [QA report](FINAL_QA_REPORT.md): completed checks and verification limits.
+## Files and preparation
 
-The instructor labs retain the editable masters and expected results. The separate student folder has the handout. Labs 3–4 contain prepared HTML, calculated summaries and a chart for fallback. All SMS and service facts are synthetic; the course uses the existing SMS classifier context without training a model, changing a deployment or using the untouched final test set.
+- [Working PowerPoint](output/Session7.pptx): 52 slides, including the preserved cover, five part openings with three objectives each, and six short discussion questions. [PDF](output/Session7.pdf) is the current slides-only preview. New slides include Hebrew speaker notes with suggested answers.
+- [Part objectives](SESSION7_OVERVIEW.md), [teaching plan](planning/SESSION7_PLAN.md) and [file guide](FILES_GUIDE.md).
+- The working deck’s additions are authored in [slides/session7_teaching_additions.json](slides/session7_teaching_additions.json). Update them with scripts/add_teaching_slides.py; this preserves the deck’s existing slides and replaces the marked additions on repeated runs.
+- The earlier per-part sources remain in slides/partN/slides.json; CONTENT.md contains their English text and Hebrew notes. The original builder produces the separate Session7_Monitoring_Maintenance deck.
+- Distribute [Session7 - for students](<../Session7 - for students/>) after running scripts/package_students.py. Instructor notes and solutions are excluded from that package.
+- Lab 1 uses standard-library Python 3.10+. Labs 2–4 need their supplied requirements; use a separate environment from the existing model. Labs 3–4 retain Evidently 0.7.23, pandas 2.2.3 and NumPy 2.2.6.
+- Prepared reports and summaries support a fallback. The Lab 3 experiment is generated separately when run.
 
-Lab 3 reuses the exact Lab 2 batches: average length 25.4 → 109.0 characters and URL-like share 20% → 80%. Lab 4 uses a distinct incident: URL-like share 10% → 70%, while the full length distribution is unchanged with mean 75.7 characters. Reliable new labels and matching predictions are absent, so prediction quality is unknown and investigation is the initial response.
+## Update the working presentation
 
-## Prepare before class
+```bash
+python scripts/add_teaching_slides.py --input output/Session7.pptx
+```
 
-Use Python 3.10 for student execution. Follow the setup in the student guides. Labs 3–4 use the same tested Evidently 0.7.23, pandas 2.2.3, NumPy 2.2.6 and ipykernel 7.3.0 requirements. Prepare packages and report fallbacks before class. No live API, AWS or Docker is required for the labs.
+Use short objective introductions and discussion prompts within the planned teaching/buffer time. Lab time remains unchanged. Current deck checks are in [output/qa/session7-teaching/checks.json](output/qa/session7-teaching/checks.json).
 
-## Edit and rebuild
+## Earlier source build and lab verification
 
-Create a local build environment and install requirements-presentation.txt. Then run:
+From this folder, with the relevant build/lab environments installed:
 
 ```bash
 python scripts/build_presentation.py --all
-```
-
-Edit slides/partN/slides.json for slide text, notes or timing. slides/manifest.json records part names, objectives, goals and ordering. The builder refreshes CONTENT.md, SVG diagrams, the final PPTX and the small QA slide manifest. Save manual PowerPoint edits before rebuilding. The local style reference is [reference/session6.pptx](reference/session6.pptx); the package does not rely on Session 6’s old directory paths.
-
-Install Aptos, Aptos Display and Aptos Mono for the slides, and Arial for Hebrew notes. Fonts are not bundled.
-
-To synchronize the separate student folder from the explicit student file list:
-
-```bash
+python scripts/check_lab2.py --write-materials
+python scripts/check_monitoring_labs.py --lab-python /path/to/lab/python
+python scripts/check_technical_exercises.py
 python scripts/package_students.py
 ```
 
-To reproduce only Lab 4’s deterministic synthetic data, run scripts/generate_lab4_data.py, regenerate the lab reports and refresh the student folder. No randomness is used. The notebooks are editable sources; no obsolete notebook-authoring script is retained.
-
-## Optional verification
-
-Install requirements-qa.txt in the presentation environment. With LibreOffice Impress and python3-uno available, run:
-
-```bash
-python3 scripts/render_presentation.py --all
-python scripts/check_presentation.py --all
-```
-
-Rendering uses the system Python that can import UNO; content checks use the presentation environment. These commands recreate temporary PDFs and previews in output/qa/final/. Visually inspect them before recording a new review. The distribution retains only the small QA records; inspection images and PDFs are removed after verification.
-
-The lab checks are scripts/check_lab2.py and scripts/check_monitoring_labs.py. Install requirements-lab-qa.txt in a separate temporary notebook QA environment; use a lab environment installed from labs/lab3/requirements.txt as --lab-python for the monitoring check. The retained requirement files recreate the removed local environments when needed. scripts/capture_reports.cjs optionally regenerates real report screenshots using Playwright; its browser and module installation belong outside the teaching package. See [the verified API usage](reference/EVIDENTLY_API.md).
+The technical check runs completed student copies without changing the distributed TODO files. Presentation rendering additionally needs LibreOffice Impress and python3-uno; see scripts/render_presentation.py and [FINAL_QA_REPORT.md](FINAL_QA_REPORT.md) for current verification and limits. The builder uses [Session 6](reference/session6.pptx) as its local style reference. Save manual PowerPoint changes before rebuilding. [API references](reference/EVIDENTLY_API.md) document the reporting and metric definitions.

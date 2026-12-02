@@ -1,0 +1,526 @@
+{
+  "target": "output/Session7.pptx",
+  "date": "2026-12-02",
+  "language": "English slides; Hebrew instructor notes",
+  "objectives": [
+    {
+      "id": "part-1-objectives",
+      "part": 1,
+      "title": "What should we monitor?",
+      "goals": [
+        "Separate service health from prediction quality.",
+        "Choose useful input and prediction signals.",
+        "Explain when precision and recall can be measured."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות להצגת שלוש מטרות. לשלב בתוך זמן ההקדמה לחלק ולשמור את זמן התרגול."
+        },
+        {
+          "heading": "מטרה",
+          "text": "להציג את שלוש המטרות בקצרה. לבקש מהסטודנטים לזכור מה מדדי HTTP וזמן תגובה יכולים לומר, ומה דורש ראיות נוספות. מסלול התרגול הוא לוג ללא תוכן ואז גילוי תוויות נפרד."
+        },
+        {
+          "heading": "הנחיה",
+          "text": "לא ללמד את הפתרונות כבר בשקף המטרות. לבקש מהסטודנטים לשים לב במהלך החלק לראיות ולגבולות המסקנה."
+        }
+      ]
+    },
+    {
+      "id": "part-2-objectives",
+      "part": 2,
+      "title": "Drift in SMS messages",
+      "goals": [
+        "Compare reference and current message patterns.",
+        "Distinguish data drift from concept drift.",
+        "Explain why drift may leave quality unchanged."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות להצגת שלוש מטרות. לשלב בתוך זמן ההקדמה לחלק ולשמור את זמן התרגול."
+        },
+        {
+          "heading": "מטרה",
+          "text": "להדגיש שזו השוואה בין תקופות באותם כללי מדידה. שינוי באורך או בקישורים הוא שינוי בקלט; הוא אינו מוכיח שינוי בקשר לאמת או ירידה באיכות."
+        },
+        {
+          "heading": "הנחיה",
+          "text": "לא ללמד את הפתרונות כבר בשקף המטרות. לבקש מהסטודנטים לשים לב במהלך החלק לראיות ולגבולות המסקנה."
+        }
+      ]
+    },
+    {
+      "id": "part-3-objectives",
+      "part": 3,
+      "title": "A simple monitoring report",
+      "goals": [
+        "Calculate features and generate a monitoring report.",
+        "Explain a chart using counts and percentages.",
+        "Identify evidence needed to assess model quality."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות להצגת שלוש מטרות. לשלב בתוך זמן ההקדמה לחלק ולשמור את זמן התרגול."
+        },
+        {
+          "heading": "מטרה",
+          "text": "להכין את סביבת המעבדה מראש. המטרה היא לחבר חישוב מספרי לתרשים ולא לקרוא דגל drift כציון איכות. נתוני המעבדה סינתטיים; אין בהם תחזיות ותוויות אמת."
+        },
+        {
+          "heading": "הנחיה",
+          "text": "לא ללמד את הפתרונות כבר בשקף המטרות. לבקש מהסטודנטים לשים לב במהלך החלק לראיות ולגבולות המסקנה."
+        }
+      ]
+    },
+    {
+      "id": "part-4-objectives",
+      "part": 4,
+      "title": "What happens after an alert?",
+      "goals": [
+        "Check collection and processing after an alert.",
+        "Match the next action to the available evidence.",
+        "Explain how a candidate is evaluated before release."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות להצגת שלוש מטרות. לשלב בתוך זמן ההקדמה לחלק ולשמור את זמן התרגול."
+        },
+        {
+          "heading": "מטרה",
+          "text": "להציג את סדר החשיבה: מה השתנה, האם המדידה עקבית, ומה ידוע על איכות. אימון מחדש ושחרור אינם תגובה אוטומטית להתראה."
+        },
+        {
+          "heading": "הנחיה",
+          "text": "לא ללמד את הפתרונות כבר בשקף המטרות. לבקש מהסטודנטים לשים לב במהלך החלק לראיות ולגבולות המסקנה."
+        }
+      ]
+    },
+    {
+      "id": "part-5-objectives",
+      "part": 5,
+      "title": "Guided lab and recap",
+      "goals": [
+        "Investigate the SMS incident using code and charts.",
+        "Test an alert rule and explain its limits.",
+        "Choose a next step and justify it."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות להצגת שלוש מטרות. לשלב בתוך זמן ההקדמה לחלק ולשמור את זמן התרגול."
+        },
+        {
+          "heading": "מטרה",
+          "text": "זו עבודה לתרגול אישי בלבד. אין צורך בשם, בדוח כתוב או בשליחת קבצים. שאלות הבדיקה העצמית נמצאות ב־LAB4.md; אפשר לרשום הערות או לשוחח עם עמית אם זה עוזר."
+        },
+        {
+          "heading": "הנחיה",
+          "text": "לא ללמד את הפתרונות כבר בשקף המטרות. לבקש מהסטודנטים לשים לב במהלך החלק לראיות ולגבולות המסקנה."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-monitoring-metrics",
+      "part": 1,
+      "title": "Beyond Service Health",
+      "after_title": "Service Health vs Prediction Quality",
+      "anchor_aliases": [],
+      "question": "Beyond latency and errors, what would you monitor in an ML service?",
+      "prompt": "Suggest one input signal and one quality metric.",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות: לתת זמן חשיבה ואז לקבל שתיים או שלוש הצעות."
+        },
+        {
+          "heading": "שאלה",
+          "text": "מה נוסף לניטור של שירות ML מעבר למטריקות השירות המוכרות למהנדס תוכנה? לבקש להפריד בין סימן קלט לבין מדד איכות."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "אורך הודעות, תדירות דפוסי קישור ושיעור תחזיות spam הם סימנים משלימים. precision ו־recall מודדים איכות כאשר יש תוויות אמינות ותחזיות תואמות. אפשר להזכיר גרסת מודל כהקשר להשוואה."
+        },
+        {
+          "heading": "דיוק המושגים",
+          "text": "לא לטעון שמדדים אלו אסורים או זרים להנדסת תוכנה רגילה. ההבדל הוא הצורך לעקוב גם אחרי נתונים והתנהגות חיזוי, בנוסף לזמינות, שגיאות וזמנים."
+        },
+        {
+          "heading": "מעבר",
+          "text": "בשקף הבא נראה דוגמאות לסימני קלט, תחזיות ואיכות."
+        }
+      ]
+    },
+    {
+      "id": "q-without-message-bodies",
+      "part": 1,
+      "title": "Without Reading Messages",
+      "after_title": "Monitor Without Private Messages",
+      "anchor_aliases": [],
+      "question": "What can we measure without reading SMS bodies?",
+      "prompt": "Which measurements still need true labels?",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות; השאלה פותחת את התרגול הבא."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "מספר בקשות, שגיאות, זמני תגובה וספירות תחזית זמינים מלוג מתאים. אורך או דגל קישור יכולים להיחשב מתוך הקלט בתוך המערכת, ואז המהנדס רואה רק סיכומים. אין כאן צורך בקריאה ידנית של כל הודעה."
+        },
+        {
+          "heading": "תיקון מפורש",
+          "text": "לומר: ״בשבוע שעבר נתתי דוגמה שלפיה אפשר לחשב precision ו־recall על זרם חי בלי אמת. זו הייתה טעות. בלי תוויות אמינות תואמות אי אפשר לחשב את מדדי האיכות האלה.״"
+        },
+        {
+          "heading": "אנלוגיה",
+          "text": "בדומה למהנדס תקשורת שלא קורא ידנית כל packet, אפשר להסתמך על ספירות ודפוסים. אורך ודגל קישור אינם מופיעים יש מאין; מישהו במערכת צריך לחשב אותם מתוך הקלט."
+        },
+        {
+          "heading": "מעבר",
+          "text": "לפתוח את Lab 1 ולחשוף תוויות רק אחרי חישוב מדדי הלוג."
+        }
+      ]
+    },
+    {
+      "id": "q-drift-and-quality",
+      "part": 2,
+      "title": "More Links, Worse Model?",
+      "after_title": "Drift Is a Warning",
+      "anchor_aliases": [],
+      "question": "Messages are longer and contain more links. Does model quality have to decrease?",
+      "prompt": "What evidence would settle this?",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות. לבקש קודם כן או לא ואז את הראיה הנדרשת."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "לא בהכרח. המודל עשוי להתמודד היטב עם הודעות ארוכות וקישורים נוספים. איכות יכולה להישאר זהה, להשתפר או להיפגע; השוואת הקלט לבדה אינה מכריעה."
+        },
+        {
+          "heading": "ראיה נדרשת",
+          "text": "תחזיות ותוויות אמינות של אותן דוגמאות במדגם מתאים, לצד בדיקת דגימה ועיבוד עקביים. גם היעדר התראת drift אינו מוכיח איכות יציבה."
+        },
+        {
+          "heading": "טעות נפוצה",
+          "text": "יותר URL אינו בהכרח יותר spam; התזכורות והקישורים לשיעורים הם דוגמאות נגד אפשריות."
+        },
+        {
+          "heading": "מעבר",
+          "text": "כעת נחשב תיאורי קלט בלי להסיק מהם אוטומטית איכות."
+        }
+      ]
+    },
+    {
+      "id": "q-labelled-sample",
+      "part": 3,
+      "title": "A New Labelled Sample",
+      "after_title": "Changed Data, Unknown Accuracy",
+      "anchor_aliases": [],
+      "question": "Can we test the active model using new messages with known true labels?",
+      "prompt": "What would precision and recall describe?",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות. לקשר לשאלה שעלתה לגבי בדיקת מודל חי."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "כן. מעבירים מדגם חדש ומתויג דרך גרסת המודל שרוצים להעריך, מחברים כל תחזית לאמת של אותה הודעה ומחשבים מדדים. המודל יכול להיות פעיל; אין מגבלה עקרונית בגלל היותו חי."
+        },
+        {
+          "heading": "גבולות",
+          "text": "התוצאה מתארת את המדגם הנבדק. הכללה לתנועה של היום דורשת דגימה מתאימה ותיוג אמין. לא לאמן על מדגם ההערכה; להשוות אותה גרסת מודל ואותו סף החלטה."
+        },
+        {
+          "heading": "recall",
+          "text": "אם מתייגים רק הודעות שנחזו spam, עלולים להחמיץ spam שנחזה ham. למדגם שמיועד לאמוד recall צריכים להיות גם מקרים מהתחזיות האחרות."
+        },
+        {
+          "heading": "מעבר",
+          "text": "בדוח הבא אין זוגות אמת ותחזית; לכן נפריד בין דוח drift לבין בדיקת איכות."
+        }
+      ]
+    },
+    {
+      "id": "q-pipeline-first",
+      "part": 4,
+      "title": "Check the Pipeline First?",
+      "after_title": "Input Change or Processing Bug?",
+      "anchor_aliases": [],
+      "question": "The URL counter changed yesterday. Retrain the model or check the pipeline first?",
+      "prompt": "Name one concrete check.",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "לבדוק קודם מה השתנה במדידה, בעיבוד ובדגימה. למשל האם כלל זיהוי URL עדיין מתעלם מהבדלי אותיות, האם השתנה מקור ההודעות, והאם חלון הזמן ושיטת הספירה עקביים."
+        },
+        {
+          "heading": "גבול הראיה",
+          "text": "שינוי בקוד אינו הוכחה שהוא מקור הבעיה; בדיקה יכולה לאשר או לשלול הסבר. אם נמצא באג, מתקנים ומחשבים שוב לפני החלטה על אימון."
+        },
+        {
+          "heading": "מעבר",
+          "text": "מיקום חישוב המאפיינים קובע אילו תקלות הניטור יכול לראות."
+        }
+      ]
+    },
+    {
+      "id": "q-alert-threshold",
+      "part": 5,
+      "title": "Same Data, New Threshold",
+      "after_title": "Generate, Then Explain the Report",
+      "anchor_aliases": [
+        "Generate the Report, Test the Alert"
+      ],
+      "question": "The alert disappears after we raise its threshold. Did the data or model improve?",
+      "prompt": "Explain what changed.",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "כ־30 שניות, לאחר שניסו את שני הספים במעבדה."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "השתנה כלל ההתראה, לא הנתונים ולא המודל. בתרגיל יש עלייה של 60 נקודות אחוז: סף כולל 60 מתריע וסף 70 אינו מתריע על אותם נתונים."
+        },
+        {
+          "heading": "הבחנה",
+          "text": "זהו כלל מדיניות פשוט לתרגול, בנפרד ממבחני drift של Evidently. היעלמות התראה אינה שיפור מוכח באיכות ואינה אומרת שהשינוי בנתונים נעלם."
+        },
+        {
+          "heading": "מעבר",
+          "text": "לבחור את הצעד הבא לפי הראיות והאי־ודאות, ולא לפי עצם קיומה או היעדרה של התראה."
+        }
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "before_title": "Lab 1: Healthy API, Wrong Prediction",
+      "title": "Lab 1: Monitor Without Reading",
+      "lines": [
+        "Calculate HTTP errors and predicted spam share.",
+        "Reveal labels separately.",
+        "Check what makes quality measurable."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "10 דקות עבודה מודרכת, עם הקדמה קצרה לפי הצורך."
+        },
+        {
+          "heading": "מטרה",
+          "text": "לפתוח lab1/LAB1.md בחבילת הסטודנטים. כל הרשומות סינתטיות; metadata.csv אינו כולל גופי הודעות או תוויות אמת."
+        },
+        {
+          "heading": "פעולות",
+          "text": "לבחור מדדים, להשלים שני שיעורים ב־starter.py ולהריץ. אחר כך להריץ עם ‎--with-labels ולזהות מאין הגיעה האמת."
+        },
+        {
+          "heading": "תוצאה צפויה",
+          "text": "שגיאות HTTP ‏0%, תחזיות spam ‏50%, זמן ממוצע 55ms. לאחר גילוי אמת: TP=2, FP=1, FN=1, TN=2; precision/recall ‏66.7% במדגם בלבד."
+        },
+        {
+          "heading": "בדיקה עצמית",
+          "text": "השאלות והתשובות לבדיקה עצמית בתוך LAB1.md. רישום הערות ודיון הם אפשרות; אין שמות או הגשה. אם אין Python, להשתמש בטבלאות במדריך."
+        }
+      ]
+    },
+    {
+      "before_title": "Lab 2: Spot the Drift",
+      "title": "Lab 2: Calculate and Probe",
+      "lines": [
+        "Complete three feature summaries.",
+        "Probe URL rules; compare percentage points.",
+        "Explain why quality may stay unchanged."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "15 דקות לתרגול."
+        },
+        {
+          "heading": "פעולות",
+          "text": "לפתוח lab2/LAB2.md. להשלים ממוצע אורך, אחוז URL ואחוז הודעות באורך 100 ומעלה; לבדוק ארבעה probes ולהשוות."
+        },
+        {
+          "heading": "תוצאה",
+          "text": "אורך 25.4→109.0; URL ‏20%→80%, תוספת 60 נקודות אחוז; ארוכות 0%→80%. ארבעת ה־probes מחזירים False,True,True,False."
+        },
+        {
+          "heading": "בדיקה עצמית",
+          "text": "השאלות בתוך המדריך, ללא דף נפרד וללא הגשה. שינוי קלט לבדו אינו מוכיח ירידה באיכות."
+        }
+      ]
+    },
+    {
+      "before_title": "Lab 3: Generate and Interpret",
+      "title": "Lab 3: Calculate and Experiment",
+      "lines": [
+        "Calculate URL share and generate the report.",
+        "Change one feature in a separate experiment.",
+        "Compare results and explain their limits."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "25 דקות: 5 חישוב, 10 דוח, 7 ניסוי ו־3 הסבר."
+        },
+        {
+          "heading": "פעולות",
+          "text": "לפתוח lab3/LAB3.md. להשלים שני חישובים ב־exercise.py, להפיק דוח בסיס, ואז להריץ עם ‎--experiment."
+        },
+        {
+          "heading": "תוצאה",
+          "text": "בניסוי has_url=no לכל current: שיעור URL ‏0%; אורך ממוצע נשאר 109.0. הקוד שומר בעותק נפרד ולא משנה את CSV או את דוח הבסיס."
+        },
+        {
+          "heading": "בדיקה עצמית",
+          "text": "לבדוק את השאלות בתוך LAB3.md. שינוי מאפיין ניטור אינו הערכת מסווג; אין צורך בכתיבת דוח או בהגשה."
+        }
+      ]
+    },
+    {
+      "before_title": "Mission and Deliverables",
+      "title": "Mission and Personal Practice",
+      "lines": [
+        "Inspect the incident and complete the technical checks.",
+        "Choose a next action; discuss it if helpful."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "הקדמה קצרה לתרגול האישי."
+        },
+        {
+          "heading": "מטרה",
+          "text": "לפתוח lab4/LAB4.md. כל השאלות לבדיקה עצמית בתוך המדריך. אין צורך בשם, בדף עבודה נפרד, בדוח כתוב או בשליחת קבצים."
+        },
+        {
+          "heading": "חלוקת זמן",
+          "text": "45 דקות: 5 הבנה, 10 קוד, 10 דוח, 10 בדיקת ספים ו־10 החלטה. רישום הערות ודיון הם אפשרות."
+        }
+      ]
+    },
+    {
+      "before_title": "Read the Incident, Inspect the Data",
+      "title": "Read the Incident, Complete Checks",
+      "lines": [
+        "Calculate the URL-share change in percentage points.",
+        "Compare the full length distributions."
+      ],
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "15 דקות: 5 קריאת האירוע ו־10 חישוב."
+        },
+        {
+          "heading": "פעולות",
+          "text": "ב־investigate.py להשלים הפרש שיעור URL, השוואת טבלאות תדירות אורך וכלל סף כולל שוויון."
+        },
+        {
+          "heading": "תוצאה",
+          "text": "200 הודעות בכל קבוצה; URL ‏10%→70%, תוספת 60 נקודות אחוז. התפלגות האורך זהה; הממוצע 75.7 בשתיהן. שוויון ממוצעים לבדו לא מוכיח שוויון התפלגויות."
+        }
+      ]
+    },
+    {
+      "before_title": "Generate, Then Explain the Report",
+      "title": "Generate the Report, Test the Alert",
+      "lines": [
+        "Inspect both features in the report.",
+        "Test thresholds of 60 and 70 percentage points."
+      ],
+      "guide": "Lab 4: 10 minutes for the report; 10 for threshold tests",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "20 דקות: 10 דוח ו־10 בדיקת ספים."
+        },
+        {
+          "heading": "פעולות",
+          "text": "להפיק דוח בסיס ולהריץ investigate.py עם ‎--threshold-pp 60 ו־70. לשמור או לרשום תוצאה ראשונה אם רוצים להשוות אחרי ההרצה השנייה."
+        },
+        {
+          "heading": "תוצאה",
+          "text": "has_url מסומן ו־message_length אינו מסומן בדוח הבסיס. כלל הסף האישי נותן true ב־60 ו־false ב־70 על אותם נתונים."
+        },
+        {
+          "heading": "בדיקה עצמית",
+          "text": "הסף הוא כלל מדיניות לתרגול, בנפרד מהבדיקה של Evidently. אין מה לשלוח למרצה; להמשיך לשאלת הדיון הקצרה."
+        }
+      ]
+    },
+    {
+      "before_title": "Choose and Justify an Action",
+      "title": "Choose and Justify an Action",
+      "guide": "Lab 4: choose a next check and explain your reasoning",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "10 דקות להחלטה ולבדיקה עצמית."
+        },
+        {
+          "heading": "פעולות",
+          "text": "לחשוב על שאלות הסיום ב־LAB4.md, ואפשר לשוחח עם עמית או לרשום נקודות אם זה עוזר. אין דרישה לפסקה כתובה או להגשה."
+        },
+        {
+          "heading": "תשובה צפויה",
+          "text": "לחקור איסוף ועיבוד ולתכנן מדגם עם תחזיות ואמת תואמות. איכות המודל לא ידועה; אפשר להשאיר שירות פעיל בזמן הבדיקה."
+        }
+      ]
+    },
+    {
+      "before_title": "Carry Evidence into Session 8",
+      "title": "Carry Evidence into Session 8",
+      "lines": [
+        "Use your findings to choose the next check.",
+        "Discuss your reasoning if helpful; no submission required."
+      ],
+      "notes": [
+        {
+          "heading": "סיום",
+          "text": "לסיים בשאלה: איזו בדיקה תבצעו לפני שינוי מודל? לקבל תשובה קונקרטית. אפשר לשמור את התוצרים לצורך תרגול עצמי, אך אין צורך בהגשה."
+        },
+        {
+          "heading": "מסר",
+          "text": "HTTP 200 אינו מדד איכות, drift אינו הוכחה לנזק, ושינוי בסף אינו שינוי בנתונים. ההחלטה נשענת על הראיות ועל מה שעוד צריך לבדוק."
+        }
+      ]
+    },
+    {
+      "before_title": "Share Findings and Recap",
+      "title": "Share Findings and Recap",
+      "notes": [
+        {
+          "heading": "משך",
+          "text": "3 דקות לסיכום קצר; השיתוף הוא אפשרות ולא דרישת הגשה."
+        },
+        {
+          "heading": "שיתוף",
+          "text": "להזמין שני מתנדבים לסכם תצפית, אי־ודאות וצעד הבא. אין צורך להציג פסקה כתובה."
+        },
+        {
+          "heading": "סיכום מעשי",
+          "text": "HTTP 200 אינו הוכחה לתחזית נכונה; drift אינו הוכחה לפגיעה באיכות. שינוי סף התראה אינו שינוי בנתונים. מדגם אמין עם תחזיות ואמת יכול לאפשר בדיקת איכות."
+        },
+        {
+          "heading": "מעבר",
+          "text": "להמשיך לבדיקה קונקרטית שצריך לבצע לפני שינוי מודל. אפשר לשמור תוצרים לתרגול עצמי; אין צורך להגיש דבר."
+        }
+      ]
+    }
+  ]
+}

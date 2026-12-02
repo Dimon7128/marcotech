@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "date": "2026-12-02",
+  "target": "output/Session7.pptx",
+  "original_slides_preserved": 41,
+  "final_slides": 52,
+  "objectives_slides": 5,
+  "question_slides": 6,
+  "patched_practice_slides": [
+    "Lab 1: Monitor Without Reading",
+    "Lab 2: Calculate and Probe",
+    "Lab 3: Calculate and Experiment",
+    "Mission and Personal Practice",
+    "Read the Incident, Complete Checks",
+    "Generate the Report, Test the Alert",
+    "Choose and Justify an Action",
+    "Carry Evidence into Session 8",
+    "Share Findings and Recap"
+  ],
+  "original_sha256": "6f9dcba5aa89bf74c4f1faf564d7d4d12509e069fd38de085bcc2064f49fb973",
+  "updated_sha256": "bbe8ff6680067337a456a99b904c3b5d95792e10dea9b39ff94af8224c313978",
+  "cover_preserved": true,
+  "backup": "/tmp/session7-before-teaching-slides-awefyjgz/Session7.pptx",
+  "new_slides": [
+    {
+      "id": "part-1-objectives",
+      "position": 2,
+      "title": "What should we monitor?",
+      "part": 1
+    },
+    {
+      "id": "q-monitoring-metrics",
+      "position": 6,
+      "title": "Beyond Service Health",
+      "part": 1
+    },
+    {
+      "id": "q-without-message-bodies",
+      "position": 9,
+      "title": "Without Reading Messages",
+      "part": 1
+    },
+    {
+      "id": "part-2-objectives",
+      "position": 12,
+      "title": "Drift in SMS messages",
+      "part": 2
+    },
+    {
+      "id": "q-drift-and-quality",
+      "position": 19,
+      "title": "More Links, Worse Model?",
+      "part": 2
+    },
+    {
+      "id": "part-3-objectives",
+      "position": 24,
+      "title": "A simple monitoring report",
+      "part": 3
+    },
+    {
+      "id": "q-labelled-sample",
+      "position": 31,
+      "title": "A New Labelled Sample",
+      "part": 3
+    },
+    {
+      "id": "part-4-objectives",
+      "position": 34,
+      "title": "What happens after an alert?",
+      "part": 4
+    },
+    {
+      "id": "q-pipeline-first",
+      "position": 38,
+      "title": "Check the Pipeline First?",
+      "part": 4
+    },
+    {
+      "id": "part-5-objectives",
+      "position": 44,
+      "title": "Guided lab and recap",
+      "part": 5
+    },
+    {
+      "id": "q-alert-threshold",
+      "position": 49,
+      "title": "Same Data, New Threshold",
+      "part": 5
+    }
+  ]
+}

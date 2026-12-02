@@ -99,7 +99,7 @@ def main():
                 'display_name':'Session 7 clean test','language':'python'}))
             manager=KernelManager(kernel_name='session7-clean',
                                   kernel_spec_manager=KernelSpecManager(kernel_dirs=[kernel_root]))
-            client=NotebookClient(notebook,km=manager,timeout=180,resources={'metadata':{'path':str(lab)}})
+            client=NotebookClient(notebook,km=manager,timeout=60,startup_timeout=30,resources={'metadata':{'path':str(lab)}})
             try:
                 client.execute()
             finally:

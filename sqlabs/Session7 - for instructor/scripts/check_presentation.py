@@ -156,8 +156,9 @@ def main():
             expected += [{**item,'part':part,'number':part_entry['first_slide']+offset}
                          for offset,item in enumerate(part_source['slides'])]
         assert source['slides'] == expected, 'Final source differs from part sources'
-        entry = {'first_slide':1,'minutes':180,'hands_on_minutes':95}
-        assert sum(s['minutes'] for s in expected)==180
+        entry = {'first_slide':1,'minutes':manifest['final_minutes'],'hands_on_minutes':manifest['final_hands_on_minutes']}
+        assert sum(s['minutes'] for s in expected)==manifest['final_minutes']
+        assert manifest['final_minutes']+manifest.get('buffer_minutes',0)==manifest['scheduled_minutes']
         assert sum(s['hands_on_minutes'] for s in expected)==95
         assert [s['number'] for s in expected]==list(range(1,len(expected)+1))
         path = ROOT/'output/Session7_Monitoring_Maintenance.pptx'

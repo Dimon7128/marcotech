@@ -1,48 +1,45 @@
-# Session 7 — Final QA report
+# Working presentation update — 2 December 2026
 
-**Result:** Passed the implemented checks and visual review on 21 November 2026.
+[Session7.pptx](output/Session7.pptx) now contains 52 slides: 41 retained slides (including the original cover), five part objectives slides and six short discussion slides. Each part opening has three objectives. Suggested answers and teaching prompts are embedded in Hebrew notes. The lab prompts follow the practice-only format and point to the integrated lab guides.
 
-[Final editable PowerPoint](output/Session7_Monitoring_Maintenance.pptx) · [Slides-only PDF](output/Session7_Monitoring_Maintenance.pdf) · [Part names, objectives and main goals](SESSION7_OVERVIEW.md).
+Package entries/relationships, retained slide order, original cover, shape geometry and media, part openings, question anchors, numbering, word budgets, font sizes, new-slide bounds/overlap and RTL notes passed checks. All visible text on the new and revised slides appeared in the rendered PDF. Contact sheets of all additions and revised practice slides were visually reviewed. A repeated update on a temporary copy preserved slide content, order, geometry and notes without duplicating slides or package parts.
 
-| Part | Slides | Minutes | Hands-on |
-| --- | --- | ---: | ---: |
-| What should we monitor? | 1–8 | 25 | 10 |
-| Drift in SMS messages | 9–19 | 35 | 15 |
-| A simple monitoring report | 20–28 | 35 | 25 |
-| What happens after an alert? | 29–37 | 30 | 0 |
-| Guided lab and recap | 38–45 | 55 | 45 |
-| Total | 45 | 180 | 95 |
+Current evidence: [teaching additions checks](output/qa/session7-teaching/checks.json). [Session7.pdf](output/Session7.pdf) is the current preview. Rendering used LibreOffice 7.3.7.2 with DejaVu Sans/Liberation Sans font substitutions. The PPTX retains Aptos/Arial declarations. PowerPoint desktop and a separate notes PDF were not checked; notes were verified directly inside the PPTX.
 
-## Presentation
+The earlier per-part source build and lab verification below describe the 1 December revision.
 
-Five editable opening slides were added at slides 1, 9, 20, 29 and 38. Each displays the part’s exact name, one objective and three main goals. The same outcomes appear in the instructor overview and student README. One minute was transferred from existing teaching time in each part; all lab allocations are preserved.
+---
 
-All 40 original teaching/lab slides retain their student-facing content. Their rendered main content regions are pixel-identical to the previous deck; only the footer numbering changes. The native slides and all 45 embedded Hebrew Notes pages match the current sources. Timing labels and the two explicit slide references in notes were updated.
+# Session 7 — Verification of the 1 December 2026 revision
 
-The final PPTX opened and rendered using LibreOffice Impress 7.3.7.2 with Aptos, Aptos Display, Aptos Mono and Arial resolved as intended. Package CRC/XML relationships, editable text/shapes, source content, slide and part numbering, bounds, overlaps, 10–30-word body budgets, native content fonts, RTL paragraphs, complete rendered text/notes and SVG labels passed. Only the two actual report excerpts are raster pictures; no slide is flattened.
+**Passed:** the completed technical exercises, both report scripts and notebooks, the revised slide sources and embedded Hebrew notes, and the slides-only PDF. Student exercises retain their intentional TODOs. No classifier was trained or run.
 
-The new openings and their actual Hebrew Notes pages were visually inspected. The original 40 content regions were compared with the previously reviewed deck. All remaining source/render checks passed. Fifteen reusable SVG diagrams and their JSON definitions are retained; duplicate PNG diagram exports are excluded after cleanup.
+## Executed lab checks
 
-Evidence: [presentation checks](output/qa/final/checks.json), [rendering environment](output/qa/final/render-environment.json), [visual review](output/qa/final/visual-review.json), [rendered-region comparison](output/qa/final/slide-region-comparison.json), [original slide preservation](output/qa/source-preservation.json).
+- `scripts/check_lab2.py --write-materials`: incomplete starter and completed student copy, all three summaries, independent CSV calculations, URL cases, inclusive 100-character boundary and computed fallback.
+- `scripts/check_technical_exercises.py`: completed temporary copies of Labs 1, 3 and 4; body-free rates and separate label matching; unchanged predictions with different quality under different truth; undefined zero-denominator quality; isolated feature experiment; preservation of baseline report and source CSVs; full length distributions; same-mean/different-distribution example; inclusive 60 pp alert and 70 pp non-alert; JSON output; execution from another working directory.
+- `scripts/check_monitoring_labs.py --lab-python …`: both report scripts and both notebooks executed with Python 3.10 and the pinned core lab packages; independent features, input error cases, dataset argument roles and expected report flags. Local Jupyter connections were needed for execution. The notebooks keep clean output cells.
 
-## Labs and portability
+Results: Lab 1 HTTP errors 0%, predicted spam 50%, mean latency 55 ms; with separate synthetic truth TP=2, FP=1, FN=1, TN=2 and precision/recall 66.7%. Lab 2/3 length 25.4→109.0 and URL 20%→80%; long-message share in Lab 2 0%→80%. Lab 3 feature experiment sets current URL share to 0% while preserving length. Lab 4 length distribution unchanged, mean 75.7; URL 10%→70%, delta 60 pp; alert true at 60 and false at 70.
 
-The relocated Lab 2 starter and completed copy were executed and independently verified. Both Lab 3/4 scripts and notebooks were executed using the environment installed from the supplied requirements, with Python 3.10.12, Evidently 0.7.23, pandas 2.2.3, NumPy 2.2.6 and ipykernel 7.3.0. Character counts, URL rules, invalid inputs, argument order, actual report outputs and HTML export passed. The two reporting helpers remain identical.
+Current machine-readable evidence:
 
-Lab 3’s ten-message batches are identical to Lab 2: average length 25.4 → 109.0 characters and URL-like share 20% → 80%; Evidently flags both features. Lab 4 has 200 messages per batch, identical length distributions with mean 75.7 characters, and URL-like share 10% → 70%; Evidently flags the URL feature and not length. The focused data generator reproduces the original CSV bytes.
+- [Lab 2](output/qa/labs/lab2-checks.json)
+- [Technical exercises](output/qa/labs/technical-exercises.json)
+- [Scripts and notebooks](output/qa/labs/checks.json)
+- [Deck and PDF](output/qa/revision-2026-12-01.json)
+- [Student package](output/qa/student-package-checks.json)
 
-Both relocated HTML reports opened offline with no JavaScript errors, and their actual chart traces match the expected counts. Report screenshots are actual captures. No spam model or raw-text drift classifier is trained; no prediction-quality metrics are computed from unlabeled data.
+## Presentation checks
 
-The student handout contains 37 required files. All 25 relative Markdown links passed. A temporary relocated copy ran the Lab 2 starter/completed copy and Lab 3/4 scripts from a different working directory. Twenty original lab source/data/worksheet/answer files were checked for unchanged hashes. Instructor keys and note-bearing decks are excluded from the handout.
+The 45-slide editable PPTX was rebuilt from the revised JSON sources. All source text and Hebrew notes matched the embedded presentation; note paragraphs retain RTL settings. Package relationships, slide bounds, text-box overlap, word budgets and body font sizes passed. All expected slide text appeared in the newly rendered 45-page PDF. The Part 1 and revised lab instruction slides were inspected in a contact sheet without visible clipping or collisions.
 
-Evidence: [Lab 2 checks](output/qa/labs/lab2-checks.json), [monitoring lab checks](output/qa/labs/checks.json), [student package checks](output/qa/student-package-checks.json), and each monitoring lab’s output/browser-checks.json.
+Part 1 is 18 minutes. Planned teaching totals 173 minutes plus 7 flexible support minutes in the 180-minute slot. Hands-on time remains 95 minutes.
 
-## Organization and cleanup
+LibreOffice 7.3.7.2 was temporarily extracted under /tmp for PDF export. The renderer substituted DejaVu Sans for Aptos and Liberation Sans for Arial; the PPTX still requests the original fonts. PowerPoint desktop rendering was not checked. A separate export of actual notes pages could not connect through UNO; Hebrew notes were instead verified directly inside the PPTX. No new notes PDF verification is claimed.
 
-The root follows Session 6: one README, one instructor folder and one student folder. The instructor folder retains the final presentation and preview, objectives overview, editable sources, lab masters/answers, required reports/data, local style reference, scripts and small QA records. The student folder retains only the exercise files and fallbacks.
+## Package and practical limits
 
-Disposable environments, caches, duplicate ZIPs, obsolete standalone part decks, superseded authoring scripts, duplicate student guides/images and generated inspection files were removed. Teaching files were backed up outside the course folder before cleanup. See [organization checks](output/qa/organization-checks.json) for the inventory, retained essentials, removed categories and backup location. The render/check commands in README.md recreate inspection artifacts when needed.
+The student package is generated from an explicit file list and excludes instructor guides, solutions and the note-bearing deck. It includes the new exercise scripts and notebooks. Name fields and required submissions were removed; DECISION_NOTES.md replaces the old submission template. Student files are synchronized after the final source changes.
 
-## Verification limits
-
-Microsoft PowerPoint desktop was not available; the actual PPTX was verified with LibreOffice and python-pptx. Other machines may substitute fonts. Student execution was tested on Linux/Python 3.10.12; Windows/macOS commands were not executed on those systems. The 180-minute schedule and lab timings are teaching plans, not measurements from a live class. All incidents and data are synthetic. Technical QA does not imply final instructor sign-off on the teaching content.
+Linux execution was checked; Windows/macOS commands were reviewed, not executed. Classroom timing is a plan, not a student trial. All observations and quality values refer to authored synthetic scenarios, not production performance. Prepared chart/browser evidence and the older organization/render records in output/qa describe the earlier revision; the records linked above identify the current verification scope.

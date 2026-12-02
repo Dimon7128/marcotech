@@ -6,8 +6,8 @@
 
 ## Slide 9 — Drift in SMS messages
 
-**ID:** p2-objectives  
-**Layout:** objectives  
+**ID:** p2-objectives\
+**Layout:** objectives\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -33,8 +33,8 @@ Measure length and URL-like patterns.
 
 ## Slide 10 — Today's SMS Looks Different
 
-**ID:** p2-01  
-**Layout:** diagram_takeaway  
+**ID:** p2-01\
+**Layout:** diagram_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -65,8 +65,8 @@ Synthetic SMS; API and model unchanged.
 
 ## Slide 11 — Data Drift
 
-**ID:** p2-02  
-**Layout:** plain  
+**ID:** p2-02\
+**Layout:** plain\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content
@@ -92,8 +92,8 @@ Example: current messages are longer.
 
 ## Slide 12 — Concept Drift
 
-**ID:** p2-03  
-**Layout:** plain  
+**ID:** p2-03\
+**Layout:** plain\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content
@@ -119,8 +119,8 @@ Reliable labels are needed to establish this.
 
 ## Slide 13 — A Pattern, Different Labels
 
-**ID:** p2-04  
-**Layout:** diagram_takeaway  
+**ID:** p2-04\
+**Layout:** diagram_takeaway\
 **Minutes:** 3; **hands-on:** 0
 
 ### Student-facing content
@@ -153,8 +153,8 @@ Same text. Different known context.
 
 ## Slide 14 — Two Different Changes
 
-**ID:** p2-05  
-**Layout:** diagram_takeaway  
+**ID:** p2-05\
+**Layout:** diagram_takeaway\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content
@@ -187,8 +187,8 @@ Changed inputs alone cannot confirm concept drift.
 
 ## Slide 15 — Drift Is a Warning
 
-**ID:** p2-06  
-**Layout:** plain  
+**ID:** p2-06\
+**Layout:** plain\
 **Minutes:** 2; **hands-on:** 0
 
 ### Student-facing content
@@ -213,8 +213,8 @@ Investigate before considering retraining.
 
 ## Slide 16 — Message Length
 
-**ID:** p2-07  
-**Layout:** plain  
+**ID:** p2-07\
+**Layout:** plain\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -237,8 +237,8 @@ Count characters, including spaces and punctuation.
 
 ## Slide 17 — URL-like Patterns
 
-**ID:** p2-08  
-**Layout:** plain_takeaway  
+**ID:** p2-08\
+**Layout:** plain_takeaway\
 **Minutes:** 1; **hands-on:** 0
 
 ### Student-facing content
@@ -260,42 +260,38 @@ Approximate detection, not URL validation.
 
 **מעבר:** נשתמש בשני התיאורים האלה כדי להשוות שתי קבוצות, בלי לאמן מודל חדש.
 
-## Slide 18 — Lab 2: Spot the Drift
+## Slide 18 — Lab 2: Calculate and Probe
 
-**ID:** p2-09  
-**Layout:** lab  
+**ID:** p2-09\
+**Layout:** lab\
 **Minutes:** 16; **hands-on:** 15
 
 ### Student-facing content
 
 ```text
-Compare two synthetic SMS batches.
-Complete one average-length calculation.
-Explain what changed and what remains unknown.
+Complete three feature summaries.
+Probe URL rules and compare percentage points.
+Explain why quality may stay unchanged.
 Open the Lab 2 guide.
 15 minutes
 ```
 
 ### Embedded Hebrew notes
 
-**משך:** 16 דקות בסך הכול: דקת הצגה בדקה 15–16 של החלק, ואז 15 דקות עבודה בדקה 16–31. הסיכום בשקף הבא לוקח ארבע דקות נוספות בתוך ה-35.
+**משך:** 16 דקות: דקת הצגה ועוד 15 עבודה.
 
-**מטרה:** להשוות שתי קבוצות SMS סינתטיות בעזרת אורך ודגל `URL-like`, ולהסביר באופן עצמאי את מגבלות המסקנה. לפתוח `labs/lab2/README.md`; הסביבה והתלויות צריכות להיות מוכנות מראש.
+**תרגול:** 2 דקות הפעלה, 5 השלמת ממוצע/אחוז URL/אחוז אורך 100 ומעלה, 3 בדיקת ארבעה probes, ‏5 השוואה ופירוש. פתרון במדריך העברי; אין שמות או הגשה.
 
-**פעולות:** בדקות 0–3 להריץ את `starter.py`, לזהות תכונות ולבדוק שתי הודעות מקור. בדקות 3–6 הסטודנט משלים שורת ממוצע אחת ב-`summarize()`. בדקות 6–10 משווים מספרים; בדקות 10–14 עונים עצמאית על שאלות; בדקה האחרונה בודקים תוצר עם המרצה. הטעינה, כלל `URL-like` והדפסת התוצאות כבר מוכנים.
+**תוצאה:** ממוצע 25.4→109.0, ‏URL ‏20%→80%, ארוכות 0%→80%. הפרש URL הוא 60 נקודות אחוז. Probe: False,True,True,False.
 
-**תוצר צפוי:** ל-reference עשר הודעות, אורך ממוצע 25.4 תווים ו-20% `URL-like`. ל-current עשר הודעות, ממוצע 109.0 תווים ו-80% `URL-like`. אלה תוצאות שחושבו על קובצי המעבדה בפועל. הסטודנט מסביר ששני תיאורי הקלט השתנו, אך אין כאן נתוני חיזוי או תוויות שמבססים ירידת דיוק או concept drift.
+**מסר:** יותר תווים או קישורים לא בהכרח פוגעים בדיוק. אין כאן תחזיות או אמת למדידת איכות; אין הוכחה ל־concept drift.
 
-**עזרה מדורגת:** קודם להזכיר את העמודה `message_length`, ואז את השיטה `mean()`. לפני תיקון קוד עבור הסטודנט לבקש שיצביע על העמודה שאותה הוא רוצה למצע. עיקר העצמאות הוא בפירוש התוצאות, לא בכתיבת Python.
-
-**תקלות וחלופה:** אם יש בעיית pandas או קובץ חסר, להפנות למדריך או לעבור במהירות ל-`EXPECTED_RESULTS.md`. גם במסלול החלופי בודקים שתי הודעות מקור ועונים לאותן שאלות. מדריך המרצה כולל את השורה המושלמת והסברים לטעויות נפוצות. לא מתקינים Evidently ולא משנים את סביבת המודל הקיימת.
-
-**מעבר:** לאחר רבע שעה לבקש שינוי אחד עם מספר תומך וראיה אחת שחסרה. לעבור לשקף 19 כדי לחבר לדו״ח הניטור של חלק 3.
+**חלופה:** להשתמש ב־EXPECTED_RESULTS.md ולבדוק את הכלל ידנית. לא לבזבז זמן על התקנה בשיעור.
 
 ## Slide 19 — What Changed? What Is Still Unknown?
 
-**ID:** p2-10  
-**Layout:** plain_takeaway  
+**ID:** p2-10\
+**Layout:** plain_takeaway\
 **Minutes:** 4; **hands-on:** 0
 
 ### Student-facing content
