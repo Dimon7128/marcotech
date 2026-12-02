@@ -69,6 +69,53 @@ docker compose -f session6-final-lab/compose.yaml down
 
 Authentication follows the [AWS ECR login instructions](https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html).
 
+## Send an invalid request schema
+
+To demonstrate an unexpected field in the chat UI:
+
+1. Open http://localhost:8080 and enter a short message such as `Meeting at five`.
+2. Check **Include "unexpected": true**. The request JSON preview shows
+   `{"message":"Meeting at five","unexpected":true}`.
+3. Click **Classify**. The API returns HTTP 422 with
+   `unexpected: Extra inputs are not permitted` because `extra="forbid"` rejects
+   additional fields. This is the behavior protected by `test_extra_fields.py`.
+4. Uncheck the option and submit the same message to get a normal prediction.
+
+To demonstrate a wrong field type instead, use the numeric-input script below.
+
+With the Compose stack running, run this from a terminal at the repository root:
+
+```bash
+./session6-final-lab/demo-invalid-schema.sh
+```
+
+The script sends `{"message":123}` to `http://127.0.0.1:8080/api/predict`.
+The `message` field requires a string, so the API rejects this numeric value
+before running the model. Expected response: **HTTP 422** with this body:
+
+```json
+{
+  "detail": [
+    {
+      "type": "string_type",
+      "loc": ["body", "message"],
+      "msg": "Input should be a valid string",
+      "input": 123
+    }
+  ]
+}
+```
+
+A valid request, such as `{"message":"Meeting at five"}`, returns HTTP 200
+with a `label`. The numeric-input case is already covered by `test_invalid_input`
+in `test_api.py`.
+
+For a different UI port, use `FRONTEND_PORT=8081` or pass the frontend URL:
+
+```bash
+./session6-final-lab/demo-invalid-schema.sh http://127.0.0.1:8081
+```
+
 ## CI
 
 Commit both `session6-final-lab/` and

@@ -10,10 +10,10 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, textarea { font: inherit; }
+button, textarea, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .55; }
-button:focus-visible, a:focus-visible { outline: 3px solid #90bba2; outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #90bba2; outline-offset: 4px; }
 .workspace { display: grid; grid-template-columns: 340px minmax(0, 900px); max-width: 1240px; margin: auto; min-height: 100dvh; }
 .sidebar { display: flex; flex-direction: column; padding: 38px 36px 24px 24px; border-right: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.5px; }
@@ -77,6 +77,13 @@ textarea::placeholder { color: #99a194; }
 .send-button:hover { background: #19462f; }
 .composer-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: #8b9787; padding-top: 9px; }
 .composer-footer p { margin: 0; }
+.schema-demo { margin-top: 14px; }
+.schema-toggle { display: flex; align-items: center; gap: 8px; width: fit-content; font-size: 11px; cursor: pointer; }
+.schema-toggle input { margin: 0; accent-color: var(--green); }
+.schema-demo p { margin: 5px 0 0 21px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.request-details { margin-top: 10px; color: var(--muted); font-size: 10px; }
+.request-details summary { cursor: pointer; width: fit-content; }
+.request-details pre { margin: 8px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fafbf8; color: #293e32; font-size: 11px; line-height: 1.6; max-height: 120px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .privacy-note { color: #8b9787; font-size: 9px; text-align: center; line-height: 1.7; margin: 20px 0 0; }
 .form-error { font-size: 11px; color: #a34e39; margin: 8px 0 0; min-height: 0; }
 .form-error:empty { display: none; }

@@ -65,6 +65,17 @@
             <p id="input-hint">Enter to send · Shift + Enter for a new line</p>
             <span id="character-count" aria-label="Message length">0 / 2000</span>
           </div>
+          <div class="schema-demo">
+            <label class="schema-toggle" for="include-unexpected">
+              <input id="include-unexpected" type="checkbox" aria-describedby="extra-field-hint">
+              <span>Include <code>"unexpected": true</code></span>
+            </label>
+            <p id="extra-field-hint">Try an extra field and see how the API handles it.</p>
+          </div>
+          <details class="request-details" id="request-details">
+            <summary>Request JSON</summary>
+            <pre id="request-preview"></pre>
+          </details>
         </form>
         <p class="form-error" id="form-error" role="alert"></p>
         <p class="privacy-note">Use synthetic examples. Conversation history stays in this page until you clear or reload it.</p>

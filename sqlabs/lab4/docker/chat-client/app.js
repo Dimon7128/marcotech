@@ -8,6 +8,9 @@ const connection = document.querySelector("#connection");
 const connectionLabel = document.querySelector("#connection-label");
 const count = document.querySelector("#character-count");
 const formError = document.querySelector("#form-error");
+const includeUnexpected = document.querySelector("#include-unexpected");
+const requestDetails = document.querySelector("#request-details");
+const requestPreview = document.querySelector("#request-preview");
 const examples = Array.from(document.querySelectorAll("[data-example]"));
 let busy = false;
 
@@ -32,7 +35,10 @@ async function apiRequest(path, options = {}) {
       if (typeof data.detail === "string") {
         detail = data.detail;
       } else if (Array.isArray(data.detail)) {
-        detail = "The model rejected this message: " + data.detail.map((item) => item.msg).join("; ");
+        detail = "Request rejected (HTTP " + response.status + "): " + data.detail.map((item) => {
+          const field = Array.isArray(item.loc) ? item.loc.slice(1).join(".") : "";
+          return (field ? field + ": " : "") + item.msg;
+        }).join("; ");
       }
       const error = new Error(detail);
       error.status = response.status;
@@ -118,11 +124,22 @@ function updateInput() {
   input.style.height = Math.min(input.scrollHeight, 135) + "px";
 }
 
+function requestPayload(message) {
+  const payload = { message };
+  if (includeUnexpected.checked) payload.unexpected = true;
+  return payload;
+}
+
+function updateRequestPreview() {
+  requestPreview.textContent = JSON.stringify(requestPayload(input.value.trim()), null, 2);
+}
+
 function setBusy(value) {
   busy = value;
   sendButton.disabled = value;
   clearButton.disabled = value;
   input.disabled = value;
+  includeUnexpected.disabled = value;
   examples.forEach((button) => { button.disabled = value; });
   sendLabel.textContent = value ? "Sending…" : "Classify";
 }
@@ -131,8 +148,11 @@ function clearChat() {
   transcript.replaceChildren();
   addMessage("assistant", "Hi! Send me a sample SMS and I’ll classify it as spam or ham. You can also start with one of the examples below.");
   input.value = "";
+  includeUnexpected.checked = false;
+  requestDetails.open = false;
   formError.textContent = "";
   updateInput();
+  updateRequestPreview();
 }
 
 form.addEventListener("submit", async (event) => {
@@ -145,6 +165,8 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   formError.textContent = "";
+  const payload = requestPayload(message);
+  requestPreview.textContent = JSON.stringify(payload, null, 2);
   addMessage("user", message);
   input.value = "";
   updateInput();
@@ -155,7 +177,7 @@ form.addEventListener("submit", async (event) => {
     const data = await apiRequest("/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify(payload),
     });
     if (data.label !== "spam" && data.label !== "ham") {
       const error = new Error("The model returned an unexpected response. Check the API contract.");
@@ -181,6 +203,11 @@ form.addEventListener("submit", async (event) => {
 input.addEventListener("input", () => {
   formError.textContent = "";
   updateInput();
+  updateRequestPreview();
+});
+includeUnexpected.addEventListener("change", () => {
+  requestDetails.open = true;
+  updateRequestPreview();
 });
 input.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
@@ -193,6 +220,7 @@ examples.forEach((button) => {
     input.value = button.dataset.example;
     formError.textContent = "";
     updateInput();
+    updateRequestPreview();
     input.focus();
   });
 });
