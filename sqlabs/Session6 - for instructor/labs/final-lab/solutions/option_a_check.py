@@ -9,3 +9,4 @@ def test_unexpected_request_field_is_rejected():
         "/predict", json={"message": "Meeting at five", "unexpected": True}
     )
     assert response.status_code == 422
+ 
